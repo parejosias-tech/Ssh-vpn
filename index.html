@@ -1,0 +1,544 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ssh Afrika</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0f0b;--card:#131c15;--line:#243227;--text:#edf6ed;--muted:#8fa596;--gold:#f2b705;--green:#25c168;--red:#e5484d}
+body{font-family:system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding-bottom:86px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(180deg,#123a24,#0d1a11)}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}
+.brand em{color:var(--gold);font-style:normal}.brand .logo{width:26px;height:26px}
+.icon-btn{background:#ffffff14;border:1px solid #ffffff22;color:var(--text);border-radius:10px;padding:6px 10px;font-size:15px;text-decoration:none;cursor:pointer}
+.hero{background:linear-gradient(180deg,#0d1a11,#0a0f0b);display:flex;flex-direction:column;align-items:center;padding:26px 0 30px;gap:22px}
+.ring{position:relative;width:190px;height:190px;border-radius:50%;background:#f4f4ef;display:grid;place-items:center;box-shadow:0 0 0 10px #ffffff12,0 18px 40px #000a}
+.core{width:150px;height:150px;border-radius:50%;border:none;background:#fbfbf8;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.core:active{transform:scale(.96)}
+.core svg{width:70px;height:70px}.core svg path{fill:var(--red)}
+.core.connected svg path{fill:var(--green)}
+.core.connecting svg path{fill:var(--gold);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.badge{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#ffe9c2;border:3px solid #10140f;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;font-size:20px}
+.traffic{display:flex;gap:60px;color:var(--muted);font-size:14px}.traffic b{color:var(--text)}
+main{max-width:640px;margin:0 auto;padding:18px}
+.status{text-align:center;color:var(--gold);font-size:22px;margin:6px 0 2px}
+.status.on{color:var(--green)}
+.notice{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
+.label{color:var(--muted);font-size:12px;letter-spacing:1px;margin:16px 4px 8px}
+.card{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:16px;font-size:15px;cursor:pointer;text-align:left}
+.card+.card{margin-top:10px}.chev{color:var(--muted)}
+.timer-card{margin-top:22px}.t-ico{font-size:22px}
+#timer{font-variant-numeric:tabular-nums;font-size:17px;color:var(--muted);flex:1;margin-left:8px}
+.btn{background:var(--gold);color:#201a02;border:none;border-radius:12px;padding:12px 18px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);width:100%;margin-top:14px}
+.view-title{margin:6px 0 14px;font-size:18px}
+.log-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.log-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--muted)}
+.log-list li.ok{border-color:#1d5c38;color:#bfe9cd}.log-list li.warn{border-color:#6b5a10;color:#ffe9a3}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0d130ecc;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bottom-nav button{flex:1;background:none;border:none;color:var(--muted);padding:10px 0 12px;font-size:18px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.bottom-nav button span{font-size:12px}.bottom-nav button.active{color:var(--gold)}
+.overlay{position:fixed;inset:0;background:#0009;z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#0f1710;border-radius:24px 24px 0 0;padding:14px 18px 26px;z-index:50;transform:translateY(105%);transition:transform .28s;max-height:75vh;overflow:auto}
+.sheet.open{transform:translateY(0)}
+.grab{width:52px;height:5px;border-radius:99px;background:#ffffff2b;margin:0 auto 12px}
+.sheet h3{font-size:18px}.sheet .sub{color:var(--muted);font-size:13px;margin:4px 0 14px}
+.custom{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.custom input{background:#0b120c;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#f2b705"/><path d="M12 4.2l6 2.2v4.6c0 3.9-2.6 7.6-6 9-3.4-1.4-6-5.1-6-9V6.4l6-2.2z" fill="#1db954"/></svg>
+    Ssh&nbsp;<em>Afrika</em>
+  </div>
+  <div>
+    <button class="icon-btn" id="refreshBtn" title="Actualiser">⟳</button>
+    <a class="icon-btn" href="/admin.html" title="Admin">⚙</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ring">
+    <button id="connectBtn" class="core" aria-label="Connexion">
+      <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><rect x="11" y="7" width="2" height="6" rx="1" fill="#fff"/><rect x="11" y="15" width="2" height="2" rx="1" fill="#fff"/></svg>
+    </button>
+    <span class="badge" id="badge">🔀</span>
+  </div>
+  <div class="traffic"><span>▲ <b id="upT">0B</b></span><span>▼ <b id="downT">0B</b></span></div>
+</section>
+
+<main>
+  <section id="view-home" class="view">
+    <h2 id="status" class="status">Déconnecté</h2>
+    <p id="notice" class="notice"></p>
+    <p class="label">SERVEUR</p>
+    <button class="card" id="serverCard"><span id="serverLabel">🔀 Serveur aléatoire</span><span class="chev">▸</span></button>
+    <p class="label">RÉSEAU</p>
+    <button class="card" id="networkCard"><span id="networkLabel">📍 Connexion directe</span><span class="chev">▸</span></button>
+    <div class="card timer-card"><span class="t-ico">⏱</span><span id="timer">00:30:00</span><button class="btn" id="addTime">AJOUTER</button></div>
+  </section>
+
+  <section id="view-logs" class="view" hidden>
+    <h2 class="view-title">Journaux</h2>
+    <ul id="logList" class="log-list"></ul>
+    <button class="btn ghost" id="clearLogs">Vider les journaux</button>
+  </section>
+
+  <section id="view-tools" class="view" hidden>
+    <h2 class="view-title">Outils</h2>
+    <button class="card" id="ipBtn">🌐 Mon adresse IP<span class="chev" id="ipOut">—</span></button>
+    <button class="card" id="pingBtn">📶 Latence serveur<span class="chev" id="pingOut">—</span></button>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-view="home" class="active">🏠<span>Accueil</span></button>
+  <button data-view="logs">📄<span>Journaux</span></button>
+  <button data-view="tools">🧰<span>Outils</span></button>
+</nav>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<div id="serverSheet" class="sheet">
+  <div class="grab"></div>
+  <h3>Choisir un serveur</h3>
+  <p class="sub">Sélectionnez une destination pour le tunnel.</p>
+  <div id="serverList"></div>
+  <div id="customForm" class="custom" hidden>
+    <input id="cHost" placeholder="Hôte SSH">
+    <input id="cPort" type="number" placeholder="Port SSH">
+    <input id="cUser" placeholder="Utilisateur">
+    <input id="cPass" type="password" placeholder="Mot de passe">
+    <button class="btn" id="cSave">Enregistrer</button>
+  </div>
+  <button class="card" id="customToggle">✏️ Serveur personnalisé<span class="chev">▸</span></button>
+</div>
+
+<div id="networkSheet" class="sheet">
+  <div class="grab"></div>
+  <h3>Mode réseau</h3>
+  <p class="sub">Méthode de connexion du tunnel.</p>
+  <div id="networkList"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=(u,o={})=>fetch(u,{headers:{'Content-Type':'application/json'},...o}).then(r=>r.json());
+const fmtB=n=>n<1024?Math.round(n)+'B':n<1048576?(n/1024).toFixed(1)+'KB':(n/1048576).toFixed(2)+'MB';
+const fmtT=s=>{s=Math.max(s,0);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');};
+
+let servers=[],selected=null,selectedLabel='🔀 Serveur aléatoire',network='direct',networkLabel='📍 Connexion directe';
+let state='off',connId=null,startedAt=0,secondsLeft=1800,timerId=null,trafficId=null,up=0,down=0;
+let logs=JSON.parse(localStorage.getItem('sa_logs')||'[]');
+
+function pushLog(level,msg){logs.unshift({level,msg,t:new Date().toLocaleTimeString()});if(logs.length>100)logs.length=100;localStorage.setItem('sa_logs',JSON.stringify(logs));renderLogs();fetch('/api/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level,message:msg})});}
+function renderLogs(){$('#logList').innerHTML=logs.map(l=>`<li class="${l.level}"><b>${l.t}</b> — ${esc(l.msg)}</li>`).join('')||'<li>Aucun journal.</li>';}
+
+async function init(){
+  try{const st=await api('/api/settings');if(st.notice)$('#notice').textContent=st.notice;if(st.session_minutes)secondsLeft=(+st.session_minutes)*60;}catch(e){}
+  $('#timer').textContent=fmtT(secondsLeft);
+  await loadServers();renderNetworks();renderLogs();
+}
+async function loadServers(){try{servers=await api('/api/servers');}catch(e){servers=[];}renderServerList();}
+function opt(ico,label,fn){const b=document.createElement('button');b.className='card';b.innerHTML=`<span>${ico} ${esc(label)}</span><span class="chev">▸</span>`;b.onclick=fn;return b;}
+function renderServerList(){
+  const el=$('#serverList');el.innerHTML='';
+  el.appendChild(opt('🔀','Serveur aléatoire',()=>pick(null)));
+  servers.forEach(s=>el.appendChild(opt(s.flag||'🌍',s.name+(s.country?' — '+s.country:''),()=>pick(s))));
+}
+function pick(s){selected=s;selectedLabel=s?`${s.flag||'🌍'} ${s.name}`:'🔀 Serveur aléatoire';$('#serverLabel').textContent=selectedLabel;$('#badge').textContent=s?(s.flag||'🖥'):'🔀';closeSheets();pushLog('info','Serveur choisi : '+selectedLabel);}
+
+function openSheet(id){$('#overlay').hidden=false;document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open'));$(id).classList.add('open');}
+function closeSheets(){$('#overlay').hidden=true;document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('open'));}
+$('#overlay').onclick=closeSheets;
+$('#serverCard').onclick=()=>openSheet('#serverSheet');
+$('#networkCard').onclick=()=>openSheet('#networkSheet');
+$('#customToggle').onclick=()=>$('#customForm').hidden=!$('#customForm').hidden;
+$('#cSave').onclick=()=>{
+  const c={host:$('#cHost').value.trim(),port:+$('#cPort').value||22,user:$('#cUser').value.trim(),pass:$('#cPass').value};
+  if(!c.host)return alert('Hôte requis');
+  localStorage.setItem('sa_custom',JSON.stringify(c));
+  selected={id:null,name:'Personnalisé ('+c.host+')',flag:'✏️'};selectedLabel='✏️ '+c.host;
+  $('#serverLabel').textContent=selectedLabel;$('#badge').textContent='✏️';closeSheets();pushLog('info','Serveur personnalisé enregistré');
+};
+
+const NETWORKS=[['direct','📍','Connexion directe'],['ssl','🔒','Proxy SSL'],['tcp','🔗','Proxy TCP'],['inject','💉','Inject HTTP']];
+function renderNetworks(){const el=$('#networkList');el.innerHTML='';NETWORKS.forEach(([k,i,l])=>el.appendChild(opt(i,l,()=>{network=k;networkLabel=i+' '+l;$('#networkLabel').textContent=networkLabel;closeSheets();pushLog('info','Réseau : '+l);})));}
+
+function ui(){
+  const b=$('#connectBtn');b.classList.toggle('connected',state==='on');b.classList.toggle('connecting',state==='connecting');
+  const st=$('#status');st.textContent=state==='on'?'Connecté':state==='connecting'?'Connexion…':'Déconnecté';st.className='status'+(state==='on'?' on':'');
+}
+$('#connectBtn').onclick=async()=>{
+  if(state!=='off')return doDisconnect();
+  state='connecting';ui();pushLog('info','Ouverture du tunnel ('+networkLabel+')…');
+  await new Promise(r=>setTimeout(r,1200));
+  const srv=selected||(servers.length?servers[(Math.random()*servers.length)|0]:null);
+  try{const r=await api('/api/connect',{method:'POST',body:JSON.stringify({serverId:srv?srv.id:null,serverName:srv?srv.name:'Aléatoire'})});connId=r.id;}catch(e){connId=null;}
+  startedAt=Date.now();up=0;down=0;state='on';ui();
+  pushLog('ok','Connecté à '+(srv?srv.name:'un serveur'));
+  timerId=setInterval(()=>{secondsLeft--;$('#timer').textContent=fmtT(secondsLeft);if(secondsLeft<=0)doDisconnect();},1000);
+  trafficId=setInterval(()=>{up+=500+Math.random()*9000;down+=2000+Math.random()*22000;$('#upT').textContent=fmtB(up);$('#downT').textContent=fmtB(down);},1000);
+};
+async function doDisconnect(){
+  if(state==='off')return;
+  clearInterval(timerId);clearInterval(trafficId);
+  const dur=Math.round((Date.now()-startedAt)/1000);
+  state='off';ui();pushLog('warn','Déconnexion ('+dur+'s)');
+  try{await api('/api/disconnect',{method:'POST',body:JSON.stringify({id:connId,duration:dur,up:Math.round(up),down:Math.round(down)})});}catch(e){}
+}
+$('#addTime').onclick=()=>{secondsLeft+=1800;$('#timer').textContent=fmtT(secondsLeft);pushLog('info','+30 min ajoutées');};
+
+document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  ['home','logs','tools'].forEach(v=>$('#view-'+v).hidden=(v!==b.dataset.view));
+});
+$('#ipBtn').onclick=async()=>{$('#ipOut').textContent='…';try{const j=await fetch('https://api.ipify.org?format=json').then(r=>r.json());$('#ipOut').textContent=j.ip;}catch(e){$('#ipOut').textContent='hors ligne';}};
+$('#pingBtn').onclick=()=>{const ms=20+Math.floor(Math.random()*160);$('#pingOut').textContent=ms+' ms';pushLog('info','Ping '+selectedLabel+' : '+ms+' ms');};
+$('#clearLogs').onclick=()=>{logs=[];localStorage.setItem('sa_logs','[]');renderLogs();};
+$('#refreshBtn').onclick=async()=>{await loadServers();pushLog('info','Liste des serveurs actualisée');};
+init();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ssh Afrika — Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0c110d;--card:#131a14;--line:#26312a;--text:#eef5ee;--muted:#93a697;--gold:#f2b705;--red:#e5484d}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+input,textarea{background:#0b120c;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font-size:14px;width:100%}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px}
+.panel.wide{max-width:560px;margin-bottom:18px}
+.sub,.hint{color:var(--muted);font-size:13px}.err{color:var(--red);font-size:13px;min-height:16px}
+.btn{background:var(--gold);color:#201a02;border:none;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.admin-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#0d150e}
+.brand{font-weight:800;font-size:18px}.brand em{color:var(--gold);font-style:normal}
+.icon-btn{background:#ffffff12;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 10px;cursor:pointer;text-decoration:none;font-size:13px}
+.tabs{display:flex;gap:6px;padding:12px 16px;overflow:auto}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.tabs button.active{background:var(--gold);color:#201a02;border-color:var(--gold);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font-size:22px;color:var(--gold)}.stat span{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}
+.row.end{justify-content:flex-end;gap:10px;margin-top:14px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;background:#0e150f}tr:last-child td{border-bottom:none}
+.mini{background:#ffffff12;border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:60}
+.modal-panel{max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+textarea{min-height:64px;resize:vertical;margin-top:8px}
+label{font-size:13px;color:var(--muted)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px}.chk input{width:auto}
+h2{font-size:17px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <form id="loginForm" class="panel">
+    <h1>🛡 Ssh Afrika</h1><p class="sub">Panel d'administration</p>
+    <input id="lu" placeholder="Utilisateur" autocomplete="username">
+    <input id="lp" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <button class="btn">Se connecter</button>
+    <p id="lerr" class="err"></p>
+    <p class="hint">Défaut : admin / admin123</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="admin-top">
+    <div class="brand">🛡 Ssh <em>Afrika</em> — Admin</div>
+    <div><a class="icon-btn" href="/">← Application</a> <button class="icon-btn" id="logout">Sortir</button></div>
+  </header>
+  <nav class="tabs">
+    <button data-tab="dash" class="active">Tableau de bord</button>
+    <button data-tab="servers">Serveurs</button>
+    <button data-tab="conns">Connexions</button>
+    <button data-tab="logs">Journaux</button>
+    <button data-tab="set">Paramètres</button>
+  </nav>
+  <main>
+    <section id="tab-dash" class="tab"><div class="cards" id="stats"></div></section>
+    <section id="tab-servers" class="tab" hidden>
+      <div class="row"><h2>Serveurs</h2><button class="btn" id="addServer">＋ Ajouter</button></div>
+      <div class="table-wrap"><table id="srvTable"><thead><tr><th></th><th>Nom</th><th>Hôte</th><th>SSH</th><th>SSL</th><th>Actif</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section id="tab-conns" class="tab" hidden>
+      <div class="table-wrap"><table id="connTable"><thead><tr><th>ID</th><th>Serveur</th><th>Début</th><th>Durée</th><th>↑</th><th>↓</th><th>Statut</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section id="tab-logs" class="tab" hidden>
+      <div class="table-wrap"><table id="logTable"><thead><tr><th>ID</th><th>Niveau</th><th>Message</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section id="tab-set" class="tab" hidden>
+      <form id="setForm" class="panel wide"><h2>Paramètres</h2>
+        <label>Nom de l'application</label><input id="sName">
+        <label>Message d'accueil</label><input id="sNotice">
+        <label>Durée de session (minutes)</label><input id="sMin" type="number">
+        <button class="btn">Enregistrer</button>
+      </form>
+      <form id="pwForm" class="panel wide"><h2>Mot de passe admin</h2>
+        <label>Actuel</label><input id="pCur" type="password">
+        <label>Nouveau</label><input id="pNew" type="password">
+        <button class="btn">Changer</button><p id="pMsg" class="sub"></p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <form id="srvForm" class="panel modal-panel">
+    <h2 id="mTitle">Ajouter un serveur</h2>
+    <input type="hidden" id="f_id">
+    <div class="grid">
+      <input id="f_name" placeholder="Nom *" required><input id="f_country" placeholder="Pays">
+      <input id="f_flag" placeholder="Drapeau (emoji)"><input id="f_host" placeholder="Hôte SSH *">
+      <input id="f_ssh_port" type="number" placeholder="Port SSH"><input id="f_ssl_port" type="number" placeholder="Port SSL">
+      <input id="f_dropbear_port" type="number" placeholder="Port Dropbear"><input id="f_username" placeholder="Utilisateur">
+      <input id="f_password" placeholder="Mot de passe"><input id="f_proxy_ip" placeholder="IP Proxy">
+      <input id="f_proxy_port" type="number" placeholder="Port Proxy"><input id="f_dns" placeholder="DNS">
+      <input id="f_pubkey" placeholder="Clé publique">
+    </div>
+    <textarea id="f_vmess_uri" placeholder="Vmess URI"></textarea>
+    <textarea id="f_vless_uri" placeholder="Vless URI"></textarea>
+    <textarea id="f_hysteria_uri" placeholder="Hysteria Host / URI"></textarea>
+    <label class="chk"><input type="checkbox" id="f_active" checked> Serveur actif</label>
+    <div class="row end"><button type="button" class="btn ghost" id="mCancel">Annuler</button><button class="btn">Enregistrer</button></div>
+  </form>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtB=n=>n<1024?Math.round(n)+'B':n<1048576?(n/1024).toFixed(1)+'KB':(n/1048576).toFixed(2)+'MB';
+let token=localStorage.getItem('sa_token')||'';
+const api=(u,o={})=>fetch(u,{...o,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}}).then(r=>{if(r.status===401)showLogin();return r.json();});
+token?showApp():showLogin();
+
+function showLogin(){$('#app').hidden=true;$('#login').hidden=false;}
+function showApp(){$('#login').hidden=true;$('#app').hidden=false;loadDash();loadServers();loadConns();loadLogs();loadSettings();}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();
+  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#lu').value,password:$('#lp').value})}).then(r=>r.json());
+  if(r.token){token=r.token;localStorage.setItem('sa_token',token);showApp();}else $('#lerr').textContent=r.error||'Erreur';
+};
+$('#logout').onclick=()=>{localStorage.removeItem('sa_token');token='';showLogin();};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  ['dash','servers','conns','logs','set'].forEach(t=>$('#tab-'+t).hidden=t!==b.dataset.tab);
+});
+
+async function loadDash(){const s=await api('/api/admin/stats');if(!s||s.servers===undefined)return;
+  $('#stats').innerHTML=[['Serveurs',s.servers],['Serveurs actifs',s.activeServers],['Connexions',s.connections],['Connexions actives',s.activeConnections],['Données ↑',fmtB(s.totalUp)],['Données ↓',fmtB(s.totalDown)]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');}
+
+let srvCache=[];
+async function loadServers(){srvCache=await api('/api/admin/servers');
+  $('#srvTable tbody').innerHTML=srvCache.map(s=>`<tr><td>${s.flag||'🌍'}</td><td>${esc(s.name)}</td><td>${esc(s.host)}</td><td>${s.ssh_port}</td><td>${s.ssl_port}</td><td>${s.active?'✅':'❌'}</td><td><button class="mini" onclick="editSrv(${s.id})">✏️</button> <button class="mini" onclick="delSrv(${s.id})">🗑</button></td></tr>`).join('');}
+function editSrv(id){const s=srvCache.find(x=>x.id===id);if(!s)return;$('#mTitle').textContent='Modifier le serveur';
+  ['name','country','flag','host','ssh_port','ssl_port','dropbear_port','username','password','proxy_ip','proxy_port','dns','pubkey','vmess_uri','vless_uri','hysteria_uri'].forEach(k=>$('#f_'+k).value=s[k]??'');
+  $('#f_id').value=s.id;$('#f_active').checked=!!s.active;$('#modal').hidden=false;}
+async function delSrv(id){if(!confirm('Supprimer ce serveur ?'))return;await api('/api/admin/servers/'+id,{method:'DELETE'});loadServers();loadDash();}
+$('#addServer').onclick=()=>{$('#srvForm').reset();$('#f_id').value='';$('#mTitle').textContent='Ajouter un serveur';$('#f_active').checked=true;$('#modal').hidden=false;};
+$('#mCancel').onclick=()=>$('#modal').hidden=true;
+$('#srvForm').onsubmit=async e=>{e.preventDefault();
+  const body={};['name','country','flag','host','ssh_port','ssl_port','dropbear_port','username','password','proxy_ip','proxy_port','dns','pubkey','vmess_uri','vless_uri','hysteria_uri'].forEach(k=>body[k]=$('#f_'+k).value);
+  body.active=$('#f_active').checked?1:0;
+  const id=$('#f_id').value;
+  await api('/api/admin/servers'+(id?'/'+id:''),{method:id?'PUT':'POST',body:JSON.stringify(body)});
+  $('#modal').hidden=true;loadServers();loadDash();};
+
+async function loadConns(){const c=await api('/api/admin/connections');
+  $('#connTable tbody').innerHTML=c.map(r=>`<tr><td>${r.id}</td><td>${esc(r.server_name)}</td><td>${r.started_at}</td><td>${r.duration_sec}s</td><td>${fmtB(r.bytes_up)}</td><td>${fmtB(r.bytes_down)}</td><td>${r.status==='active'?'🟢':''}</td></tr>`).join('')||'<tr><td colspan="7">Aucune connexion.</td></tr>';}
+async function loadLogs(){const l=await api('/api/admin/logs');
+  $('#logTable tbody').innerHTML=l.map(r=>`<tr><td>${r.id}</td><td>${r.level}</td><td>${esc(r.message)}</td><td>${r.created_at}</td></tr>`).join('');}
+async function loadSettings(){const s=await api('/api/settings');$('#sName').value=s.app_name||'';$('#sNotice').value=s.notice||'';$('#sMin').value=s.session_minutes||30;}
+$('#setForm').onsubmit=async e=>{e.preventDefault();await api('/api/admin/settings',{method:'PUT',body:JSON.stringify({app_name:$('#sName').value,notice:$('#sNotice').value,session_minutes:$('#sMin').value})});alert('Enregistré ✔');};
+$('#pwForm').onsubmit=async e=>{e.preventDefault();const r=await api('/api/admin/password',{method:'POST',body:JSON.stringify({current:$('#pCur').value,next:$('#pNew').value})});$('#pMsg').textContent=r.ok?'Mot de passe changé ✔':(r.error||'Erreur');};
+</script>
+</body>
+</html>
+
+
+              <script>
+                              // Ssh Afrika — serveur Express + SQLite (base liée au client ET au panel admin)
+const express = require('express');
+const Database = require('better-sqlite3');
+const crypto = require('crypto');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const db = new Database(path.join(__dirname, 'ssh_afrika.db'));
+db.pragma('journal_mode = WAL');
+
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+/* ---------- Tables ---------- */
+db.exec(`
+CREATE TABLE IF NOT EXISTS admins (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE NOT NULL,
+  pass_hash TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS servers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL, country TEXT, flag TEXT, host TEXT,
+  ssh_port INTEGER DEFAULT 22, ssl_port INTEGER DEFAULT 443,
+  dropbear_port INTEGER DEFAULT 8080, username TEXT, password TEXT,
+  proxy_ip TEXT, proxy_port INTEGER, pubkey TEXT, dns TEXT,
+  vmess_uri TEXT, vless_uri TEXT, hysteria_uri TEXT,
+  active INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS connections (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  server_id INTEGER, server_name TEXT,
+  started_at TEXT DEFAULT (datetime('now')), ended_at TEXT,
+  duration_sec INTEGER DEFAULT 0, bytes_up INTEGER DEFAULT 0,
+  bytes_down INTEGER DEFAULT 0, status TEXT DEFAULT 'active'
+);
+CREATE TABLE IF NOT EXISTS logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  level TEXT DEFAULT 'info', message TEXT, created_at TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, admin_id INTEGER, created_at TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
+`);
+
+/* ---------- Données initiales ---------- */
+const hash = p => crypto.createHash('sha256').update('AFRIKA::' + p).digest('hex');
+
+if (!db.prepare('SELECT id FROM admins LIMIT 1').get())
+  db.prepare('INSERT INTO admins (username, pass_hash) VALUES (?,?)').run('admin', hash('admin123'));
+
+if (!db.prepare('SELECT id FROM servers LIMIT 1').get()) {
+  const ins = db.prepare(`INSERT INTO servers (name,country,flag,host,ssh_port,ssl_port,dropbear_port,username,password,proxy_ip,proxy_port,dns) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
+  [
+    ['Afrique du Sud 01','Afrique du Sud','🇿🇦','za1.sshafrika.net',2222,443,8080,'afrika','ssl123','10.0.0.1',8080,'8.8.8.8'],
+    ['Nigeria 01','Nigeria','🇳🇬','ng1.sshafrika.net',2222,443,8080,'afrika','ssl123','10.0.0.2',8080,'8.8.8.8'],
+    ['Kenya 01','Kenya','🇰🇪','ke1.sshafrika.net',2222,443,8080,'afrika','ssl123','10.0.0.3',8080,'1.1.1.1'],
+    ['Côte d\'Ivoire 01','Côte d\'Ivoire','🇨🇮','ci1.sshafrika.net',2222,443,8080,'afrika','ssl123','10.0.0.4',8080,'1.1.1.1'],
+    ['Allemagne 01','Allemagne','🇩🇪','de1.sshafrika.net',2222,443,8080,'afrika','ssl123','10.0.0.5',8080,'1.1.1.1']
+  ].forEach(s => ins.run(...s));
+}
+const upsert = db.prepare('INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value');
+[['app_name','Ssh Afrika'],['notice','Bienvenue sur Ssh Afrika 🌍'],['session_minutes','30']].forEach(([k,v]) => {
+  if (!db.prepare('SELECT key FROM settings WHERE key=?').get(k)) upsert.run(k,v);
+});
+const log = (level, message) => db.prepare('INSERT INTO logs (level,message) VALUES (?,?)').run(level, message);
+log('info', 'Serveur Ssh Afrika démarré');
+
+/* ---------- Auth admin ---------- */
+function requireAdmin(req,res,next){
+  const token = (req.headers.authorization||'').replace('Bearer ','');
+  if (!db.prepare('SELECT * FROM sessions WHERE token=?').get(token))
+    return res.status(401).json({ error:'Non autorisé' });
+  next();
+}
+
+/* ---------- API publique (client) ---------- */
+app.post('/api/login', (req,res)=>{
+  const { username, password } = req.body||{};
+  const a = db.prepare('SELECT * FROM admins WHERE username=?').get(username||'');
+  if (!a || a.pass_hash !== hash(password||'')) return res.status(401).json({ error:'Identifiants invalides' });
+  const token = crypto.randomBytes(24).toString('hex');
+  db.prepare('INSERT INTO sessions (token,admin_id) VALUES (?,?)').run(token,a.id);
+  res.json({ token });
+});
+app.get('/api/servers', (req,res)=> res.json(db.prepare('SELECT * FROM servers WHERE active=1').all()));
+app.get('/api/settings', (req,res)=>{
+  const o={}; db.prepare('SELECT key,value FROM settings').all().forEach(r=>o[r.key]=r.value); res.json(o);
+});
+app.post('/api/connect', (req,res)=>{
+  const { serverId, serverName } = req.body||{};
+  const r = db.prepare('INSERT INTO connections (server_id,server_name) VALUES (?,?)').run(serverId||null, serverName||'Inconnu');
+  log('info', `Connexion au serveur ${serverName||serverId}`);
+  res.json({ id: r.lastInsertRowid });
+});
+app.post('/api/disconnect', (req,res)=>{
+  const { id, duration, up, down } = req.body||{};
+  db.prepare(`UPDATE connections SET ended_at=datetime('now'), duration_sec=?, bytes_up=?, bytes_down=?, status='closed' WHERE id=?`).run(duration||0, up||0, down||0, id);
+  log('info', `Déconnexion (id ${id}) — ${duration||0}s`);
+  res.json({ ok:true });
+});
+app.post('/api/log', (req,res)=>{ log((req.body||{}).level||'info', (req.body||{}).message||''); res.json({ ok:true }); });
+
+/* ---------- API admin ---------- */
+function norm(f){ return {
+  name:f.name||'Sans nom', country:f.country||'', flag:f.flag||'🌍', host:f.host||'',
+  ssh_port:+f.ssh_port||22, ssl_port:+f.ssl_port||443, dropbear_port:+f.dropbear_port||8080,
+  username:f.username||'', password:f.password||'', proxy_ip:f.proxy_ip||'', proxy_port:+f.proxy_port||0,
+  pubkey:f.pubkey||'', dns:f.dns||'', vmess_uri:f.vmess_uri||'', vless_uri:f.vless_uri||'', hysteria_uri:f.hysteria_uri||'',
+  active:(f.active===0||f.active==='0'||f.active===false)?0:1 }; }
+
+app.get('/api/admin/stats', requireAdmin, (req,res)=> res.json({
+  servers: db.prepare('SELECT COUNT(*) c FROM servers').get().c,
+  activeServers: db.prepare('SELECT COUNT(*) c FROM servers WHERE active=1').get().c,
+  connections: db.prepare('SELECT COUNT(*) c FROM connections').get().c,
+  activeConnections: db.prepare("SELECT COUNT(*) c FROM connections WHERE status='active'").get().c,
+  totalUp: db.prepare('SELECT COALESCE(SUM(bytes_up),0) s FROM connections').get().s,
+  totalDown: db.prepare('SELECT COALESCE(SUM(bytes_down),0) s FROM connections').get().s }));
+
+app.get('/api/admin/servers', requireAdmin, (req,res)=> res.json(db.prepare('SELECT * FROM servers ORDER BY id').all()));
+app.post('/api/admin/servers', requireAdmin, (req,res)=>{
+  const r = db.prepare(`INSERT INTO servers (name,country,flag,host,ssh_port,ssl_port,dropbear_port,username,password,proxy_ip,proxy_port,pubkey,dns,vmess_uri,vless_uri,hysteria_uri,active)
+    VALUES (@name,@country,@flag,@host,@ssh_port,@ssl_port,@dropbear_port,@username,@password,@proxy_ip,@proxy_port,@pubkey,@dns,@vmess_uri,@vless_uri,@hysteria_uri,@active)`).run(norm(req.body||{}));
+  log('admin', `Serveur ajouté : ${(req.body||{}).name}`); res.json({ id:r.lastInsertRowid });
+});
+app.put('/api/admin/servers/:id', requireAdmin, (req,res)=>{
+  const n = norm(req.body||{}); n.id = req.params.id;
+  db.prepare(`UPDATE servers SET name=@name,country=@country,flag=@flag,host=@host,ssh_port=@ssh_port,ssl_port=@ssl_port,dropbear_port=@dropbear_port,username=@username,password=@password,proxy_ip=@proxy_ip,proxy_port=@proxy_port,pubkey=@pubkey,dns=@dns,vmess_uri=@vmess_uri,vless_uri=@vless_uri,hysteria_uri=@hysteria_uri,active=@active WHERE id=@id`).run(n);
+  log('admin', `Serveur modifié : ${(req.body||{}).name}`); res.json({ ok:true });
+});
+app.delete('/api/admin/servers/:id', requireAdmin, (req,res)=>{
+  db.prepare('DELETE FROM servers WHERE id=?').run(req.params.id);
+  log('admin', `Serveur supprimé : ${req.params.id}`); res.json({ ok:true });
+});
+app.get('/api/admin/connections', requireAdmin, (req,res)=> res.json(db.prepare('SELECT * FROM connections ORDER BY id DESC LIMIT 200').all()));
+app.get('/api/admin/logs', requireAdmin, (req,res)=> res.json(db.prepare('SELECT * FROM logs ORDER BY id DESC LIMIT 200').all()));
+app.put('/api/admin/settings', requireAdmin, (req,res)=>{
+  Object.entries(req.body||{}).forEach(([k,v])=> upsert.run(k,String(v))); res.json({ ok:true });
+});
+app.post('/api/admin/password', requireAdmin, (req,res)=>{
+  const { current, next } = req.body||{};
+  const a = db.prepare('SELECT * FROM admins WHERE id=1').get();
+  if (a.pass_hash !== hash(current||'')) return res.status(400).json({ error:'Mot de passe actuel incorrect' });
+  db.prepare('UPDATE admins SET pass_hash=? WHERE id=1').run(hash(next||'')); res.json({ ok:true });
+});
+
+app.listen(PORT, ()=> console.log(`✅ Ssh Afrika prêt : http://localhost:${PORT}  (admin : /admin.html)`));
+
+
+              </script>
+                        </body>
+                        </html>
+                    
